@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FF6FB7" />
+  <meta name="description" content="MAMB Kids AI - Aprende arte jugando con Inteligencia Artificial" />
+  <title>MAMB Kids AI 🎨</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- MASCOTA -->
+  <div class="mascota" id="mascota" onclick="mascotaClick()">
+    <div class="mascota-bubble" id="mascota-bubble">¡Hola! Soy Pincel 🖌️ ¡Vamos a crear arte!</div>
+    <div class="mascota-body">🤖</div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-logo">
+      <span class="logo-icon">🎨</span>
+      <div>
+        <div class="logo-title">MAMB Kids AI</div>
+        <div class="logo-sub">Museo de Arte Moderno</div>
+      </div>
+    </div>
+    <div class="header-stars">⭐ <span id="star-count">0</span></div>
+  </header>
+
+  <!-- PANTALLA PRINCIPAL (HOME) -->
+  <main class="main" id="home-screen">
+    <div class="bg-art" id="bg-art"></div>
+
+    <div class="hero-section">
+      <div class="hero-title">¡Crea tu Arte! 🌟</div>
+      <button class="camera-btn" id="camera-btn" onclick="openModule('camera')">
+        <span class="camera-icon">📸</span>
+        <span class="camera-text">¡Tomar Foto!</span>
+      </button>
+    </div>
+
+    <div class="modules-grid">
+      <div class="module-card" onclick="openModule('dibujos')" style="--c:#FF6FB7">
+        <div class="module-icon">✏️</div>
+        <div class="module-name">Detectar Dibujos</div>
+      </div>
+      <div class="module-card" onclick="openModule('museo')" style="--c:#7B5EA7">
+        <div class="module-icon">🏛️</div>
+        <div class="module-name">Museo Virtual</div>
+      </div>
+      <div class="module-card" onclick="openModule('juegos')" style="--c:#FF9F1C">
+        <div class="module-icon">🎮</div>
+        <div class="module-name">Minijuegos</div>
+      </div>
+      <div class="module-card" onclick="openModule('chat')" style="--c:#2EC4B6">
+        <div class="module-icon">🤖</div>
+        <div class="module-name">Chatbot IA</div>
+      </div>
+      <div class="module-card" onclick="openModule('galeria')" style="--c:#E76F51">
+        <div class="module-icon">🖼️</div>
+        <div class="module-name">Mi Galería</div>
+      </div>
+      <div class="module-card" onclick="openModule('medallas')" style="--c:#06D6A0">
+        <div class="module-icon">🏅</div>
+        <div class="module-name">Mis Medallas</div>
+      </div>
+    </div>
+
+    <!-- QUIÉNES SOMOS -->
+    <section class="quienes-somos" id="quienes-somos">
+      <div class="qs-header">
+        <div class="qs-line"></div>
+        <div class="qs-title">✨ Quiénes Somos</div>
+        <div class="qs-line"></div>
+      </div>
+      <div class="qs-cards">
+        <div class="qs-card museo-card">
+          <div class="qs-icon">🏛️</div>
+          <h3>MAMB</h3>
+          <p>Museo de Arte Moderno <strong>Álvaro Cepeda Samudio</strong>, orgullo cultural de Barranquilla, Colombia 🇨🇴</p>
+        </div>
+        <div class="qs-card mision-card">
+          <div class="qs-icon">🎯</div>
+          <h3>Nuestra Misión</h3>
+          <p>Acercar el arte moderno a los niños mediante tecnología, creatividad e Inteligencia Artificial de manera segura y divertida.</p>
+        </div>
+        <div class="qs-card vision-card">
+          <div class="qs-icon">🌟</div>
+          <h3>Nuestra Visión</h3>
+          <p>Ser la plataforma educativa digital líder en el Caribe colombiano para el aprendizaje artístico infantil.</p>
+        </div>
+        <div class="qs-card valores-card">
+          <div class="qs-icon">💎</div>
+          <h3>Valores</h3>
+          <p>Creatividad · Inclusión · Educación · Innovación · Seguridad infantil · Cultura Caribeña</p>
+        </div>
+      </div>
+
+      <!-- EQUIPO -->
+      <div class="team-section">
+        <div class="team-title">👨‍💻 Equipo de Desarrollo</div>
+        <div class="team-cards">
+          <div class="team-card dev-card">
+            <div class="team-avatar">👨‍💻</div>
+            <div class="team-name">Ing. Larios</div>
+            <div class="team-role">Desarrollador Principal</div>
+            <div class="team-desc">Arquitectura, IA, Frontend & Backend</div>
+            <div class="team-badge">⚡ Full Stack</div>
+          </div>
+          <div class="team-card museo-team-card">
+            <div class="team-avatar">🎨</div>
+            <div class="team-name">Equipo MAMB</div>
+            <div class="team-role">Contenido Artístico</div>
+            <div class="team-desc">Curaduría, arte y contenido educativo</div>
+            <div class="team-badge">🖼️ Arte</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qs-footer">
+        <div class="qs-footer-text">© 2025 MAMB Kids AI · Creado con ❤️ por el <strong>Ing. Larios</strong> para el Museo de Arte Moderno Álvaro Cepeda Samudio</div>
+        <div class="qs-footer-city">📍 Barranquilla, Colombia 🇨🇴</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== MÓDULO: CÁMARA AI CON TEACHABLE MACHINE ===== -->
+  <div class="module-screen hidden" id="screen-camera">
+    <button class="back-btn" onclick="closeModule('camera')">← Volver</button>
+    <h2 class="module-title">📸 AI Art Camera</h2>
+
+    <div class="tm-info-banner">
+      <span>🤖 Powered by Teachable Machine</span>
+      <button class="tm-help-btn" onclick="showTMGuide()">¿Cómo funciona? ❓</button>
+    </div>
+
+    <div class="camera-container">
+      <video id="video-cam" autoplay playsinline></video>
+      <canvas id="canvas-cam" class="hidden"></canvas>
+      <div id="photo-preview" class="hidden">
+        <img id="preview-img" alt="Tu foto" />
+      </div>
+      <div id="tm-overlay" class="tm-overlay hidden">
+        <div class="tm-scanning">🔍 Analizando con IA...</div>
+        <div class="tm-bars" id="tm-bars"></div>
+      </div>
+    </div>
+
+    <div id="tm-result-banner" class="tm-result-banner hidden"></div>
+
+    <div class="style-selector">
+      <div class="style-label">Elige tu estilo artístico:</div>
+      <div class="styles-row">
+        <button class="style-btn active" data-style="picasso">🎨 Picasso</button>
+        <button class="style-btn" data-style="popart">🟡 Pop Art</button>
+        <button class="style-btn" data-style="watercolor">💧 Acuarela</button>
+        <button class="style-btn" data-style="cartoon">😄 Caricatura</button>
+        <button class="style-btn" data-style="modern">✨ Arte Moderno</button>
+        <button class="style-btn" data-style="neon">🌈 Neon</button>
+        <button class="style-btn" data-style="sketch">✏️ Boceto</button>
+      </div>
+    </div>
+    <div class="camera-actions">
+      <button class="action-btn pink" id="snap-btn" onclick="takePicture()">📸 ¡Capturar!</button>
+      <button class="action-btn purple hidden" id="transform-btn" onclick="transformArt()">🪄 ¡Transformar!</button>
+      <button class="action-btn green hidden" id="save-btn" onclick="saveArtwork()">💾 ¡Guardar!</button>
+      <button class="action-btn orange hidden" id="retry-btn" onclick="retakePhoto()">🔄 Nueva Foto</button>
+    </div>
+    <div id="ai-result" class="ai-result hidden">
+      <div class="ai-result-title">✨ ¡Tu obra de arte está lista!</div>
+      <canvas id="result-canvas"></canvas>
+    </div>
+
+    <!-- Guía TM -->
+    <div id="tm-guide" class="tm-guide hidden">
+      <div class="tm-guide-content">
+        <button class="close-modal" onclick="hideTMGuide()">✕</button>
+        <h3>🤖 ¿Cómo conectar Teachable Machine?</h3>
+        <div class="tm-steps">
+          <div class="tm-step"><span class="tm-step-num">1</span> Ve a <strong>teachablemachine.withgoogle.com</strong></div>
+          <div class="tm-step"><span class="tm-step-num">2</span> Crea un proyecto <strong>Image Project</strong></div>
+          <div class="tm-step"><span class="tm-step-num">3</span> Entrena con fotos de tus categorías</div>
+          <div class="tm-step"><span class="tm-step-num">4</span> Haz clic en <strong>Export Model → Upload</strong></div>
+          <div class="tm-step"><span class="tm-step-num">5</span> Copia la URL del modelo</div>
+          <div class="tm-step"><span class="tm-step-num">6</span> Pégala abajo y guarda ⬇️</div>
+        </div>
+        <input type="text" id="tm-url-input" class="tm-url-input" placeholder="https://teachablemachine.withgoogle.com/models/XXXXXXXX/" />
+        <button class="action-btn pink" onclick="saveTMUrl()">💾 Guardar URL del modelo</button>
+        <div id="tm-status" class="tm-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MÓDULO: DIBUJOS ===== -->
+  <div class="module-screen hidden" id="screen-dibujos">
+    <button class="back-btn" onclick="closeModule('dibujos')">← Volver</button>
+    <h2 class="module-title">✏️ Detectar Dibujos</h2>
+    <p class="module-desc">¡Dibuja algo y la IA lo reconocerá! 🧠</p>
+    <canvas id="drawing-canvas" width="350" height="300"></canvas>
+    <div class="draw-tools">
+      <button class="tool-btn" onclick="setColor('#000000')" style="background:#000">●</button>
+      <button class="tool-btn" onclick="setColor('#FF6FB7')" style="background:#FF6FB7">●</button>
+      <button class="tool-btn" onclick="setColor('#7B5EA7')" style="background:#7B5EA7">●</button>
+      <button class="tool-btn" onclick="setColor('#FF9F1C')" style="background:#FF9F1C">●</button>
+      <button class="tool-btn" onclick="setColor('#2EC4B6')" style="background:#2EC4B6">●</button>
+      <button class="tool-btn" onclick="setColor('#E76F51')" style="background:#E76F51">●</button>
+      <button class="tool-btn erase" onclick="clearCanvas()">🗑️</button>
+    </div>
+    <div class="brush-size">
+      <label>Grosor: </label>
+      <input type="range" min="2" max="20" value="5" id="brush-size" oninput="setBrushSize(this.value)" />
+    </div>
+    <button class="action-btn pink" onclick="detectDrawing()">🔍 ¡Detectar con IA!</button>
+    <div id="detection-result" class="detection-result hidden"></div>
+  </div>
+
+  <!-- ===== MÓDULO: MUSEO ===== -->
+  <div class="module-screen hidden" id="screen-museo">
+    <button class="back-btn" onclick="closeModule('museo')">← Volver</button>
+    <h2 class="module-title">🏛️ Museo Virtual</h2>
+    <div class="museo-gallery">
+      <div class="obra-card" onclick="openObra(0)">
+        <div class="obra-img" style="background:linear-gradient(135deg,#FF6FB7,#7B5EA7)">🎨</div>
+        <div class="obra-info"><strong>Composición Abstracta</strong><br>Arte Moderno · 1987</div>
+      </div>
+      <div class="obra-card" onclick="openObra(1)">
+        <div class="obra-img" style="background:linear-gradient(135deg,#FF9F1C,#E76F51)">🌅</div>
+        <div class="obra-info"><strong>Atardecer Caribeño</strong><br>Expresionismo · 1995</div>
+      </div>
+      <div class="obra-card" onclick="openObra(2)">
+        <div class="obra-img" style="background:linear-gradient(135deg,#2EC4B6,#06D6A0)">🌊</div>
+        <div class="obra-info"><strong>El Mar de Barranquilla</strong><br>Realismo · 2001</div>
+      </div>
+      <div class="obra-card" onclick="openObra(3)">
+        <div class="obra-img" style="background:linear-gradient(135deg,#7B5EA7,#2EC4B6)">🎭</div>
+        <div class="obra-info"><strong>Máscaras del Carnaval</strong><br>Arte Popular · 2010</div>
+      </div>
+    </div>
+    <div id="obra-modal" class="obra-modal hidden">
+      <div class="obra-modal-content">
+        <button class="close-modal" onclick="closeObra()">✕</button>
+        <div id="obra-detail"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MÓDULO: JUEGOS ===== -->
+  <div class="module-screen hidden" id="screen-juegos">
+    <button class="back-btn" onclick="closeModule('juegos')">← Volver</button>
+    <h2 class="module-title">🎮 Minijuegos</h2>
+    <div class="games-grid">
+      <div class="game-card" onclick="playGame('adivina')" style="--gc:#FF6FB7">
+        <div class="game-icon">🎨</div>
+        <div class="game-name">Adivina el Arte</div>
+        <div class="game-desc">¿Reconoces la pintura?</div>
+      </div>
+      <div class="game-card" onclick="playGame('memoria')" style="--gc:#7B5EA7">
+        <div class="game-icon">🧠</div>
+        <div class="game-name">Memoria Artística</div>
+        <div class="game-desc">¡Encuentra los pares!</div>
+      </div>
+      <div class="game-card" onclick="playGame('colores')" style="--gc:#FF9F1C">
+        <div class="game-icon">🌈</div>
+        <div class="game-name">Mezcla de Colores</div>
+        <div class="game-desc">Aprende a mezclar</div>
+      </div>
+      <div class="game-card" onclick="playGame('trivia')" style="--gc:#2EC4B6">
+        <div class="game-icon">❓</div>
+        <div class="game-name">Trivia del Arte</div>
+        <div class="game-desc">¿Cuánto sabes?</div>
+      </div>
+      <div class="game-card" onclick="playGame('ahorcado')" style="--gc:#E76F51">
+        <div class="game-icon">🔡</div>
+        <div class="game-name">Adivina el Artista</div>
+        <div class="game-desc">Descubre el nombre</div>
+      </div>
+      <div class="game-card" onclick="playGame('puzzle')" style="--gc:#06D6A0">
+        <div class="game-icon">🧩</div>
+        <div class="game-name">Puzzle de Arte</div>
+        <div class="game-desc">Arma la obra</div>
+      </div>
+    </div>
+    <div id="game-container" class="game-container hidden"></div>
+  </div>
+
+  <!-- ===== MÓDULO: CHATBOT ===== -->
+  <div class="module-screen hidden" id="screen-chat">
+    <button class="back-btn" onclick="closeModule('chat')">← Volver</button>
+    <h2 class="module-title">🤖 Pincel IA - Tu Asistente</h2>
+    <div class="chat-container" id="chat-messages">
+      <div class="chat-msg bot">
+        <span class="chat-avatar">🤖</span>
+        <div class="chat-bubble">¡Hola! Soy Pincel, tu asistente de arte 🎨 ¿Qué quieres saber hoy?</div>
+      </div>
+    </div>
+    <div class="chat-suggestions">
+      <button class="suggestion-btn" onclick="sendSuggestion('¿Quién fue Picasso?')">¿Quién fue Picasso?</button>
+      <button class="suggestion-btn" onclick="sendSuggestion('¿Cómo mezclo colores?')">¿Cómo mezclo colores?</button>
+      <button class="suggestion-btn" onclick="sendSuggestion('¿Qué es el arte moderno?')">¿Qué es el arte moderno?</button>
+      <button class="suggestion-btn" onclick="sendSuggestion('¿Quién es Álvaro Cepeda Samudio?')">¿Quién es Álvaro Cepeda?</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" class="chat-input" placeholder="Escribe tu pregunta..." maxlength="200" />
+      <button class="chat-send" onclick="sendChatMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- ===== MÓDULO: GALERÍA ===== -->
+  <div class="module-screen hidden" id="screen-galeria">
+    <button class="back-btn" onclick="closeModule('galeria')">← Volver</button>
+    <h2 class="module-title">🖼️ Mi Galería</h2>
+    <div id="gallery-empty" class="gallery-empty">
+      <div class="empty-icon">🎨</div>
+      <div>¡Aún no tienes obras! Ve a la cámara y crea tu primer arte 🌟</div>
+    </div>
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </div>
+
+  <!-- ===== MÓDULO: MEDALLAS ===== -->
+  <div class="module-screen hidden" id="screen-medallas">
+    <button class="back-btn" onclick="closeModule('medallas')">← Volver</button>
+    <h2 class="module-title">🏅 Mis Medallas</h2>
+    <div class="medals-grid" id="medals-grid"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/drawing.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/medals.js"></script>
+</body>
+</html>
